@@ -1,0 +1,276 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #100d19;
+    color: white;
+}
+
+.header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #090711;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span,
+footer h2 span {
+    color: #a970ff;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #c8c2d2;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #b47bff;
+}
+
+.header-btn {
+    color: #b47bff;
+    border: 1px solid #b47bff;
+    padding: 12px 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.header-btn:hover {
+    background: #b47bff;
+    color: white;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px 75px;
+}
+
+.subtitle {
+    color: #ad77ff;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #ad77ff;
+    text-shadow: 0 0 20px #8c48ff;
+}
+
+.description {
+    color: #a7a0b2;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 480px;
+    margin: auto;
+}
+
+.line {
+    width: 45px;
+    height: 2px;
+    background: #ad77ff;
+    margin: 30px auto;
+}
+
+.collection {
+    width: 84%;
+    margin: auto;
+    padding-bottom: 90px;
+}
+
+.section-title {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 29px;
+    margin-top: 12px;
+}
+
+.section-title span {
+    color: #ad77ff;
+    font-size: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    height: 340px;
+    perspective: 1000px;
+}
+
+.inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .8s;
+}
+
+.card:hover .inner {
+    transform: rotateY(180deg);
+}
+
+.front,
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.card:hover .front img {
+    transform: scale(1.08);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 45px 20px 20px;
+    background: linear-gradient(transparent, #080711);
+}
+
+.overlay small {
+    color: #c39bff;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.overlay h3 {
+    font-size: 21px;
+    margin-top: 10px;
+}
+
+.back {
+    background: #241633;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.back small {
+    color: #c39bff;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.back h3 {
+    font-size: 24px;
+    margin: 25px 0 15px;
+}
+
+.back p {
+    color: #d0c5df;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.back span {
+    color: #c39bff;
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+footer {
+    background: #090711;
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+footer h2 {
+    font-size: 26px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: #a7a0b2;
+    margin: 18px 0 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+footer small {
+    display: block;
+    border-top: 1px solid #30243e;
+    padding-top: 20px;
+    color: #82778e;
+}
+
+@media (max-width: 850px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .header {
+        height: auto;
+        padding: 22px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .collection {
+        width: 90%;
+    }
+}
